@@ -142,6 +142,8 @@ footer{max-width:760px;margin:0 auto;padding:22px 18px 40px;font-size:12px;color
 
   <section id="guide" class="guide hidden"></section>
 
+  <section id="loading" class="empty hidden"><p id="loadmsg"></p><button id="retry" class="hidden"></button></section>
+
   <section id="app" class="hidden">
     <div class="top">
       <h1 id="title"></h1>
@@ -207,7 +209,7 @@ var T = {
 en: {
   help: 'How it works', signout: 'Sign out', invited: 'Invited investors only',
   enterEmail: 'Enter the email address we have on file for you and we will email you a 6 digit code.',
-  send: 'Email me a code', codePh: '6 digit code', enter: 'Enter',
+  send: 'Email me a code', codePh: '6 digit code', enter: 'Enter', badEmail: 'Please enter a valid email address.', sixDigits: 'The code is 6 digits.', checking: 'Checking...', loading: 'Loading this week\'s properties...', retry: 'Try again', loadFail: 'We could not load the list. Check your connection and try again.',
   notListed: 'Not on our investor list? Contact Francisco (Freddy) (919-426-7984) or Maria (919-671-5108) and we will add you.',
   sent: 'If that email is on our list, a code is on its way. It works for 10 minutes.', netErr: 'Could not reach the server. Please try again.', failed: 'Sign in failed.', wrong: 'Wrong or expired code',
   list: 'List', map: 'Map', questions: 'Questions on a property?', questionsSub: 'Text or call us. We speak English and Spanish, and we are glad to walk any of these with you.', text: 'Text', call: 'Call',
@@ -230,7 +232,7 @@ en: {
 es: {
   help: 'Cómo funciona', signout: 'Salir', invited: 'Solo inversionistas invitados',
   enterEmail: 'Escriba el correo que tenemos registrado y le enviaremos un código de 6 dígitos.',
-  send: 'Enviarme un código', codePh: 'Código de 6 dígitos', enter: 'Entrar',
+  send: 'Enviarme un código', codePh: 'Código de 6 dígitos', enter: 'Entrar', badEmail: 'Escriba un correo válido.', sixDigits: 'El código tiene 6 dígitos.', checking: 'Verificando...', loading: 'Cargando las propiedades de la semana...', retry: 'Intentar otra vez', loadFail: 'No pudimos cargar la lista. Revise su conexión e intente otra vez.',
   notListed: '¿No está en nuestra lista de inversionistas? Contacte a Francisco (Freddy) (919-426-7984) o a Maria (919-671-5108) y le agregaremos a la lista.',
   sent: 'Si ese correo está en nuestra lista, el código va en camino. Funciona por 10 minutos.', netErr: 'No pudimos conectar. Intente otra vez.', failed: 'No se pudo entrar.', wrong: 'Código incorrecto o vencido',
   list: 'Lista', map: 'Mapa', questions: '¿Preguntas sobre una propiedad?', questionsSub: 'Mándenos un texto o llámenos. Hablamos español e inglés y con gusto le mostramos cualquiera de estas.', text: 'Texto', call: 'Llamar',
@@ -298,8 +300,8 @@ function handleLogin(r) {
 }
 $('sendcode').onclick = function () {
   var e = $('email').value.trim();
-  if (!e) return;
-  $('sendcode').disabled = true;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { $('loginmsg').textContent = t('badEmail'); return; }
+  $('sendcode').disabled = true; $('loginmsg').textContent = t('sending');
   api({ action: 'requestCode', email: e, lang: lang }).then(function () {
     $('codebox').classList.remove('hidden');
     $('loginmsg').textContent = t('sent');
@@ -307,8 +309,17 @@ $('sendcode').onclick = function () {
   }).catch(function () { netErr(); $('sendcode').disabled = false; });
 };
 $('verify').onclick = function () {
-  api({ action: 'verifyCode', email: $('email').value.trim(), code: $('code').value.trim() }).then(handleLogin).catch(netErr);
+  if ($('verify').disabled) return;
+  var code = $('code').value.replace(/\D/g, '');
+  if (code.length !== 6) { $('loginmsg').textContent = t('sixDigits'); return; }
+  $('verify').disabled = true; $('loginmsg').textContent = t('checking');
+  api({ action: 'verifyCode', email: $('email').value.trim(), code: code })
+    .then(function (r) { $('verify').disabled = false; handleLogin(r); })
+    .catch(function () { $('verify').disabled = false; netErr(); });
 };
+// The keyboard's Return or Go key works too.
+$('email').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !$('sendcode').disabled) $('sendcode').click(); });
+$('code').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('verify').click(); });
 $('signout').onclick = function () { store('tib_session', null); session = null; lastResult = null; showLogin(); };
 
 // ---------- app ----------
@@ -355,7 +366,7 @@ function render() {
   var open = {}; Array.prototype.forEach.call(c.querySelectorAll('.card.open'), function (x) { open[x.dataset.i] = true; });
   c.innerHTML = listings.map(function (l, i) {
     var photo = safeUrl(l.photo), link = safeUrl(l.link);
-    var done = interested[l.address] || load('tib_int_' + l.address);
+    var done = interested[intKey(l)] || load(intKey(l));
     var inv = t('inv')[l.invType] || String(l.invType || '').replace(/ — confirm with walkthrough/, '').replace(/ — /, ': ');
     var plan = loc(l.strategy), detail = plan ? loc(l.detail) : cleanNotes(l.notes);
     var more = [[t('county'), l.county], [t('subdivision'), l.subdivision], [t('zoning'), l.zoning], [t('listed'), day(l.listed)], [t('status'), t('statuses')[l.status] || l.status], [t('tenant'), l.leased === 'Y' ? t('yes') : ''], [t('mls'), l.listNo]];
@@ -379,6 +390,8 @@ function render() {
   drawMap();
 }
 
+function intKey(l) { return 'tib_int_' + ((lastResult && lastResult.name) || '') + '_' + (l.weekOf || '') + '_' + (l.listNo || l.address); }
+
 function track(event, l) { if (DEMO || !session) return; api({ action: 'track', session: session, event: event, listNo: l.listNo, address: l.address }).catch(function () {}); }
 
 $('cards').addEventListener('click', function (ev) {
@@ -391,13 +404,14 @@ $('cards').addEventListener('click', function (ev) {
   if (act === 'interest') {
     el.disabled = true; el.textContent = t('sending');
     api({ action: 'interest', session: session, listNo: l.listNo, address: l.address }).then(function (r) {
-      if (r && r.ok) { interested[l.address] = true; store('tib_int_' + l.address, '1'); el.textContent = t('sentInt'); }
+      if (r && r.ok) { interested[intKey(l)] = true; store(intKey(l), '1'); el.textContent = t('sentInt'); }
       else if (r && r.error === 'session') { store('tib_session', null); showLogin(); }
       else { el.disabled = false; el.textContent = t('interested'); alert(t('intFail')); }
     }).catch(function () { el.disabled = false; el.textContent = t('interested'); alert(t('intFail')); });
   }
 });
 $('lightbox').onclick = function () { $('lightbox').classList.add('hidden'); };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('lightbox').classList.add('hidden'); });
 
 // ---------- map ----------
 function drawMap() {
@@ -450,11 +464,18 @@ $('tabMap').onclick = function () { document.body.className = 'tab-map'; $('tabM
   if (DEMO) { api({ action: 'data' }).then(show); return; }
   if (!s) { showLogin(); return; }
   session = s;
-  api({ action: 'data', session: s }).then(function (r) {
-    if (r && r.ok) { show(r); }
-    else { store('tib_session', null); showLogin(); }
-  }).catch(function () { showLogin(); });
+  loadList();
 })();
+function loadList() {
+  $('loading').classList.remove('hidden'); $('loadmsg').textContent = t('loading'); $('retry').classList.add('hidden');
+  api({ action: 'data', session: session }).then(function (r) {
+    if (r && r.ok) { $('loading').classList.add('hidden'); show(r); }
+    else if (r && r.error === 'session') { $('loading').classList.add('hidden'); store('tib_session', null); session = null; showLogin(); }
+    else loadFailed();
+  }).catch(loadFailed);
+}
+function loadFailed() { $('loadmsg').textContent = t('loadFail'); $('retry').textContent = t('retry'); $('retry').classList.remove('hidden'); }
+$('retry').onclick = loadList;
 </script>
 </body>
 </html>
