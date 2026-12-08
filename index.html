@@ -253,7 +253,10 @@ es: {
   ]
 }
 };
-var lang = load('tib_lang') || (/^es/i.test(navigator.language || '') ? 'es' : 'en');
+// A link ending in ?lang=es or ?lang=en (used in each investor's email) wins.
+var linkLang = (/[?&]lang=(es|en)\b/.exec(location.search) || [])[1];
+if (linkLang) store('tib_lang', linkLang);
+var lang = linkLang || load('tib_lang') || (/^es/i.test(navigator.language || '') ? 'es' : 'en');
 var lastResult = null;
 function t(k) { return T[lang][k]; }
 function day(iso, short) {
