@@ -18,8 +18,22 @@ body{margin:0;font:16px/1.5 var(--sans);background:var(--cream);color:var(--ink)
 .powered{display:flex;justify-content:center;align-items:center;gap:9px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#a9bbca}
 .powered img{height:26px;width:auto}
 .kicker{margin:16px 0 0;font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2)}
-.who{position:absolute;top:12px;right:14px;font-size:13px;opacity:.95}
-.who button{margin-left:8px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;text-align:left;margin:-6px 0 4px}
+.lang{display:inline-flex;border:1px solid #ffffff66;border-radius:20px;overflow:hidden}
+.lang button{background:transparent;border:0;border-radius:0;color:#fff;font-size:13px;padding:5px 12px}
+.lang button.on{background:var(--gold)}
+.who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;font-size:13px;margin-left:auto}
+.who button.ghost{color:#fff;border-color:#ffffff88;padding:4px 10px;font-size:13px}
+.guide{max-width:640px;margin:18px auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;text-align:left}
+.guide h2{font:700 26px var(--serif);color:var(--navy);margin:0 0 4px}
+.guide h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin:16px 0 6px}
+.guide ol,.guide ul{margin:0;padding-left:20px}.guide li{margin:5px 0;font-size:14.5px}
+.stale{background:#fff3e0;border:1px solid var(--copper);color:#6d3318;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.history{font-size:13.5px;color:#3a4a58;margin:6px 0 0}.history b{color:var(--copper)}
+.strategy{border-left:4px solid var(--gold);background:var(--cream);border-radius:0 8px 8px 0;padding:8px 10px;margin:10px 0;font-size:14px}
+.strategy small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+.strategy b{display:block;font-size:15px;color:var(--navy)}
+.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6a7884}
 .faces{display:flex;justify-content:center;gap:0;margin-bottom:10px}
 .faces img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 8px #0003}
 .faces img+img{margin-left:-14px}
@@ -35,7 +49,6 @@ body{margin:0;font:16px/1.5 var(--sans);background:var(--cream);color:var(--ink)
 .agent a.main{background:var(--gold)}
 button,.btn{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:#fff;padding:9px 16px;font-weight:600}
 button.ghost{background:transparent;color:var(--navy);border-color:var(--navy)}
-.who button.ghost{color:#fff;border-color:#ffffff88;padding:4px 10px;font-size:13px}
 button:disabled{opacity:.6;cursor:default}
 main{max-width:1200px;margin:0 auto;padding:16px}
 .hidden{display:none!important}
@@ -82,6 +95,10 @@ footer{max-width:760px;margin:0 auto;padding:22px 18px 40px;font-size:12px;color
 .leaflet-popup-content b{color:var(--navy)}
 @media (max-width:820px){
   .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  #whoname{display:none}
+  .lang button{padding:5px 9px}
+  .top h1{font-size:28px}
   .tabs{display:flex}
   #mapwrap{position:static}
   #map{height:70vh}
@@ -92,7 +109,10 @@ footer{max-width:760px;margin:0 auto;padding:22px 18px 40px;font-size:12px;color
 </head>
 <body class="tab-list">
 <header class="hero">
-  <div class="who hidden" id="who"><span id="whoname"></span><button class="ghost" id="signout">Sign out</button></div>
+  <div class="topbar">
+    <div class="lang" role="group" aria-label="Language / Idioma"><button id="langEn">English</button><button id="langEs">Español</button></div>
+    <div class="who hidden" id="who"><span id="whoname"></span><button class="ghost" id="helpbtn" data-t="help">How it works</button><button class="ghost" id="signout" data-t="signout">Sign out</button></div>
+  </div>
   <div class="mark"><img src="assets/el_dorado_logo.png" alt="El Dorado Home Group"></div>
   <div class="powered">Powered by <img src="assets/kw_cary_logo_rev.png" alt="Keller Williams Realty Cary"></div>
   <div class="kicker">Triangle Investor Brief</div>
@@ -101,36 +121,39 @@ footer{max-width:760px;margin:0 auto;padding:22px 18px 40px;font-size:12px;color
 <main>
   <section id="login" class="login hidden">
     <div class="faces"><img src="assets/freddy.jpg" alt="Freddy Rodriguez"><img src="assets/maria.jpg" alt="Maria Rodriguez"></div>
-    <h1>Invited investors only</h1>
-    <p>Enter the email address we have on file for you and we will send you a code.</p>
+    <h1 data-t="invited">Invited investors only</h1>
+    <p data-t="enterEmail"></p>
     <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
-    <button id="sendcode" style="width:100%">Email me a code</button>
+    <button id="sendcode" style="width:100%" data-t="send">Email me a code</button>
     <div id="codebox" class="hidden" style="margin-top:12px">
-      <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digit code">
-      <button id="verify" style="width:100%">Enter</button>
+      <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-ph="codePh" placeholder="6 digit code">
+      <button id="verify" style="width:100%" data-t="enter">Enter</button>
     </div>
     <div class="msg" id="loginmsg"></div>
-    <p style="font-size:13px;margin-top:10px">Not on the list yet? Text Freddy at 919-426-7984 and we will add you.</p>
+    <p style="font-size:13px;margin-top:10px" data-t="notListed"></p>
   </section>
+
+  <section id="guide" class="guide hidden"></section>
 
   <section id="app" class="hidden">
     <div class="top">
-      <h1 id="title">This week's properties</h1>
+      <h1 id="title"></h1>
       <div class="sub" id="sub"></div>
     </div>
+    <div class="stale hidden" id="stale"></div>
     <div class="tabs">
-      <button id="tabList">List</button><button class="ghost" id="tabMap">Map</button>
+      <button id="tabList" data-t="list">List</button><button class="ghost" id="tabMap" data-t="map">Map</button>
     </div>
     <div class="grid">
       <div class="cards" id="cards"></div>
       <div id="mapwrap"><div id="map"></div></div>
     </div>
     <section class="cta">
-      <h3>Questions on a property?</h3>
-      <p>Text or call us. We speak English and Spanish, and we are glad to walk any of these with you.</p>
+      <h3 data-t="questions"></h3>
+      <p data-t="questionsSub"></p>
       <div class="agents">
-        <div class="agent"><img src="assets/freddy.jpg" alt=""><strong>Freddy Rodriguez</strong><small>El Dorado Home Group · 919-426-7984</small><a class="main" href="sms:+19194267984">Text</a><a href="tel:+19194267984">Call</a></div>
-        <div class="agent"><img src="assets/maria.jpg" alt=""><strong>Maria Rodriguez</strong><small>El Dorado Home Group · 919-671-5108</small><a class="main" href="sms:+19196715108">Text</a><a href="tel:+19196715108">Call</a></div>
+        <div class="agent"><img src="assets/freddy.jpg" alt=""><strong>Freddy Rodriguez</strong><small>El Dorado Home Group · 919-426-7984</small><a class="main" href="sms:+19194267984" data-t="text">Text</a><a href="tel:+19194267984" data-t="call">Call</a></div>
+        <div class="agent"><img src="assets/maria.jpg" alt=""><strong>Maria Rodriguez</strong><small>El Dorado Home Group · 919-671-5108</small><a class="main" href="sms:+19196715108" data-t="text">Text</a><a href="tel:+19196715108" data-t="call">Call</a></div>
       </div>
     </section>
   </section>
@@ -138,7 +161,7 @@ footer{max-width:760px;margin:0 auto;padding:22px 18px 40px;font-size:12px;color
 
 <footer>
   <strong>El Dorado Home Group</strong>
-  For invited investors only, please do not forward. Figures are estimates for discussion, not appraisals or offers, and every property needs your own inspection and underwriting. We keep track of visits and which properties you open so we can follow up with you.<br><br>
+  <span data-t="disclaimer"></span><br><br>
   Francisco (Freddy) Rodriguez, NC license 365776, and Maria Rodriguez, NC license 348900 · El Dorado Home Group, Keller Williams Realty Cary · 525 New Waverly Place, Cary, NC 27518<br>
   Each office is independently owned and operated. Equal Housing Opportunity.
 </footer>
@@ -173,16 +196,93 @@ function demoApi(body) {
   return Promise.resolve({ ok: true, fub: true });
 }
 
+var T = {
+en: {
+  help: 'How it works', signout: 'Sign out', invited: 'Invited investors only',
+  enterEmail: 'Enter the email address we have on file for you and we will email you a 6 digit code.',
+  send: 'Email me a code', codePh: '6 digit code', enter: 'Enter',
+  notListed: 'Not on our investor list? Contact Freddy (919-426-7984) or Maria (919-671-5108) and we will add you.',
+  sent: 'If that email is on our list, a code is on its way. It works for 10 minutes.', netErr: 'Could not reach the server. Please try again.', failed: 'Sign in failed.', wrong: 'Wrong or expired code',
+  list: 'List', map: 'Map', questions: 'Questions on a property?', questionsSub: 'Text or call us. We speak English and Spanish, and we are glad to walk any of these with you.', text: 'Text', call: 'Call',
+  disclaimer: 'For invited investors only, please do not forward. Figures are estimates for discussion, not appraisals or offers, and every property needs your own inspection and underwriting. We keep track of visits and which properties you open so we can follow up with you.',
+  signedAs: 'Signed in as ', signedIn: 'Signed in', weekTitle: 'Week of ', thisWeek: 'Current properties', count: function (n, d) { return n + (n === 1 ? ' property' : ' properties') + (d ? ' · numbers as of ' + d : ''); },
+  stale: function (d) { return 'This list is from the week of ' + d + ' and may be out of date. Prices and availability may have changed, so please check with us before relying on it.'; },
+  empty: 'No properties posted yet. Check back soon.', asking: 'Asking now', drops: function (n) { return n === 1 ? '1 price drop' : n + ' price drops'; }, noDrops: 'No price drops', last: 'last ', started: 'First asked ', down: 'down ',
+  strategy: 'Possible strategy', dom: 'Days on market', rent: 'Est. rent / mo', yield: 'Gross yield', value: 'Value estimate (RPR)', psf: 'Price per sq ft', hoa: 'HOA / mo', none: 'None', confirm: 'Yes, ask us', taxes: 'Taxes / yr', net: 'Rent after taxes and HOA / mo', taxValue: 'Tax assessed value', beds: 'Beds / baths', sqft: 'Sq ft', built: 'Year built', lot: 'Lot (acres)', rehab: 'Rehab, rough desktop guess',
+  county: 'County', subdivision: 'Subdivision', zoning: 'Zoning', listed: 'Listed', status: 'Status', mls: 'MLS number', tenant: 'Tenant in place', yes: 'Yes, per MLS',
+  interested: "I'm interested", sentInt: 'Sent, we will reach out', sending: 'Sending...', details: 'More details', full: 'Full MLS listing', see: 'See details', intFail: 'That did not go through. Please try again or text Freddy at 919-426-7984.',
+  tiers: { strong: 'Strong', solid: 'Solid', watch: 'Watch' }, types: { SF: 'Single family', TH: 'Townhouse', CN: 'Condo' }, statuses: {},
+  inv: { 'Unclear — confirm with walkthrough': 'Condition: confirm with a visit' }, guideTitle: 'How this page works',
+  guide: [
+    ['Signing in', 1, ['Pick English or Español at the top of the page.', 'Enter the email we have on file for you and tap Email me a code.', 'Check your inbox (and spam) for the 6 digit code, type it in, and tap Enter. The code works for 10 minutes.', 'Not on our investor list? Contact Freddy or Maria directly and we will add you.', 'You stay signed in on that device for 30 days.']],
+    ['Every week', 0, ['We post a new list each week and email you when it is up.', 'The date at the top tells you which week you are looking at.']],
+    ['What you see for each property', 0, ['Today\'s asking price, where it started, and how many times it has dropped in the last 12 months.', 'A possible strategy to start the conversation. It is not advice or a guarantee.', 'Investor numbers: days on market, estimated rent, gross yield (a year of rent divided by price), value estimate, HOA, taxes and more.', 'A map pin for every property.']],
+    ['What the buttons do', 0, ['I\'m interested: lets Freddy and Maria know which property caught your eye, and we reach out. It is not an offer and commits you to nothing.', 'More details: county, zoning, listing date and MLS number.', 'Full MLS listing: opens the MLS page with all the photos and information.', 'Tap a photo to see it larger.']]
+  ]
+},
+es: {
+  help: 'Cómo funciona', signout: 'Salir', invited: 'Solo inversionistas invitados',
+  enterEmail: 'Escriba el correo que tenemos registrado y le enviaremos un código de 6 dígitos.',
+  send: 'Enviarme un código', codePh: 'Código de 6 dígitos', enter: 'Entrar',
+  notListed: '¿No está en nuestra lista de inversionistas? Contacte a Freddy (919-426-7984) o a Maria (919-671-5108) y lo agregamos.',
+  sent: 'Si ese correo está en nuestra lista, el código va en camino. Funciona por 10 minutos.', netErr: 'No pudimos conectar. Intente otra vez.', failed: 'No se pudo entrar.', wrong: 'Código incorrecto o vencido',
+  list: 'Lista', map: 'Mapa', questions: '¿Preguntas sobre una propiedad?', questionsSub: 'Mándenos un texto o llámenos. Hablamos español e inglés y con gusto le mostramos cualquiera de estas.', text: 'Texto', call: 'Llamar',
+  disclaimer: 'Solo para inversionistas invitados, por favor no reenviar. Las cifras son estimados para conversar, no son avalúos ni ofertas, y cada propiedad requiere su propia inspección y análisis. Registramos las visitas y las propiedades que abre para poder darle seguimiento.',
+  signedAs: 'Sesión de ', signedIn: 'Sesión iniciada', weekTitle: 'Semana del ', thisWeek: 'Propiedades actuales', count: function (n, d) { return n + (n === 1 ? ' propiedad' : ' propiedades') + (d ? ' · cifras al ' + d : ''); },
+  stale: function (d) { return 'Esta lista es de la semana del ' + d + ' y puede estar desactualizada. Los precios y la disponibilidad pueden haber cambiado, así que confirme con nosotros antes de basarse en ella.'; },
+  empty: 'Todavía no hay propiedades. Vuelva pronto.', asking: 'Precio actual', drops: function (n) { return n === 1 ? '1 rebaja de precio' : n + ' rebajas de precio'; }, noDrops: 'Sin rebajas de precio', last: 'la última el ', started: 'Precio inicial ', down: 'bajó ',
+  strategy: 'Estrategia posible', dom: 'Días en el mercado', rent: 'Renta est. / mes', yield: 'Rendimiento bruto', value: 'Valor estimado (RPR)', psf: 'Precio por pie²', hoa: 'HOA / mes', none: 'No tiene', confirm: 'Sí, pregúntenos', taxes: 'Impuestos / año', net: 'Renta menos impuestos y HOA / mes', taxValue: 'Valor fiscal', beds: 'Cuartos / baños', sqft: 'Pies cuadrados', built: 'Año de construcción', lot: 'Lote (acres)', rehab: 'Remodelación, cálculo aproximado',
+  county: 'Condado', subdivision: 'Subdivisión', zoning: 'Zonificación', listed: 'Publicada', status: 'Estado', mls: 'Número MLS', tenant: 'Con inquilino', yes: 'Sí, según el MLS',
+  interested: 'Me interesa', sentInt: 'Enviado, le contactaremos', sending: 'Enviando...', details: 'Más detalles', full: 'Anuncio completo (en inglés)', see: 'Ver detalles', intFail: 'No se envió. Intente otra vez o mande un texto a Freddy al 919-426-7984.',
+  tiers: { strong: 'Fuerte', solid: 'Sólida', watch: 'Observar' }, types: { SF: 'Casa unifamiliar', TH: 'Townhouse', CN: 'Condominio' }, statuses: { Active: 'Activa' },
+  inv: { 'Turnkey / Rent-Ready': 'Lista para rentar', 'Rehab Project — Light/Cosmetic': 'Remodelación ligera', 'Rehab Project — Medium': 'Remodelación mediana', 'Rehab Project — Major': 'Remodelación mayor', 'Unclear — confirm with walkthrough': 'Condición: confirmar con visita' }, guideTitle: 'Cómo funciona esta página',
+  guide: [
+    ['Para entrar', 1, ['Elija English o Español arriba.', 'Escriba el correo que tenemos registrado y toque Enviarme un código.', 'Revise su correo (y la carpeta de spam), escriba el código de 6 dígitos y toque Entrar. El código funciona por 10 minutos.', '¿No está en nuestra lista de inversionistas? Contacte directamente a Freddy o a Maria y lo agregamos.', 'Su sesión queda abierta en ese aparato por 30 días.']],
+    ['Cada semana', 0, ['Publicamos una lista nueva cada semana y le enviamos un correo cuando esté lista.', 'La fecha de arriba le dice qué semana está viendo.']],
+    ['Lo que verá en cada propiedad', 0, ['El precio actual, el precio inicial y cuántas veces ha bajado en los últimos 12 meses.', 'Una estrategia posible para empezar la conversación. No es asesoría ni garantía.', 'Cifras para inversionistas: días en el mercado, renta estimada, rendimiento bruto (un año de renta dividido entre el precio), valor estimado, HOA, impuestos y más.', 'Un punto en el mapa para cada propiedad.']],
+    ['Para qué sirven los botones', 0, ['Me interesa: avisa a Freddy y Maria cuál propiedad le llamó la atención y le contactamos. No es una oferta y no le compromete a nada.', 'Más detalles: condado, zonificación, fecha de publicación y número MLS.', 'Anuncio completo: abre la página del MLS con todas las fotos y la información, en inglés.', 'Toque una foto para verla más grande.']]
+  ]
+}
+};
+var lang = load('tib_lang') || (/^es/i.test(navigator.language || '') ? 'es' : 'en');
+var lastResult = null;
+function t(k) { return T[lang][k]; }
+function day(iso, short) {
+  var p = String(iso || '').split('-'); if (p.length !== 3) return '';
+  return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', short ? { month: 'short', day: 'numeric' } : { month: 'long', day: 'numeric', year: 'numeric' });
+}
+function dollars(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+function val(s) { return Number(String(s || '').replace(/[^0-9.]/g, '')) || 0; }
+function guideHtml(inApp) {
+  return '<h2>' + esc(t('guideTitle')) + '</h2>' + t('guide').filter(function (g) { return !(inApp && g[1]); }).map(function (g) {
+    var tag = g[1] ? 'ol' : 'ul';
+    return '<h3>' + esc(g[0]) + '</h3><' + tag + '>' + g[2].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</' + tag + '>';
+  }).join('');
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { el.textContent = t(el.dataset.t); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ph]'), function (el) { el.placeholder = t(el.dataset.ph); });
+  $('langEn').className = lang === 'en' ? 'on' : ''; $('langEs').className = lang === 'es' ? 'on' : '';
+  $('loginmsg').textContent = '';
+  var inApp = !$('app').classList.contains('hidden');
+  $('guide').innerHTML = guideHtml(inApp);
+  if (inApp && lastResult) show(lastResult);
+}
+function setLang(l) { lang = l; store('tib_lang', l); applyLang(); }
+$('langEn').onclick = function () { setLang('en'); };
+$('langEs').onclick = function () { setLang('es'); };
+$('helpbtn').onclick = function () { $('guide').classList.toggle('hidden'); if (!$('guide').classList.contains('hidden')) $('guide').scrollIntoView({ behavior: 'smooth' }); };
+
 // ---------- login ----------
 function showLogin() {
   $('app').classList.add('hidden'); $('who').classList.add('hidden'); $('login').classList.remove('hidden');
+  $('guide').innerHTML = guideHtml(false); $('guide').classList.remove('hidden');
 }
-function netErr() { $('loginmsg').textContent = 'Could not reach the server. Please try again.'; }
+function netErr() { $('loginmsg').textContent = t('netErr'); }
 function handleLogin(r) {
   if (!r || !r.ok) {
-    $('loginmsg').textContent = r && r.error === 'not_invited'
-      ? 'That email is not on our invited list.'
-      : (r && r.error) || 'Sign in failed.';
+    $('loginmsg').textContent = r && r.error === 'Wrong or expired code' ? t('wrong') : (r && r.error) || t('failed');
     return;
   }
   session = r.session; store('tib_session', session);
@@ -193,55 +293,80 @@ $('sendcode').onclick = function () {
   var e = $('email').value.trim();
   if (!e) return;
   $('sendcode').disabled = true;
-  api({ action: 'requestCode', email: e }).then(function () {
+  api({ action: 'requestCode', email: e, lang: lang }).then(function () {
     $('codebox').classList.remove('hidden');
-    $('loginmsg').textContent = 'If that email is on our list, a code is on its way. It works for 10 minutes.';
+    $('loginmsg').textContent = t('sent');
     setTimeout(function () { $('sendcode').disabled = false; }, 15000);
   }).catch(function () { netErr(); $('sendcode').disabled = false; });
 };
 $('verify').onclick = function () {
   api({ action: 'verifyCode', email: $('email').value.trim(), code: $('code').value.trim() }).then(handleLogin).catch(netErr);
 };
-$('signout').onclick = function () { store('tib_session', null); session = null; showLogin(); };
+$('signout').onclick = function () { store('tib_session', null); session = null; lastResult = null; showLogin(); };
 
 // ---------- app ----------
 function show(r) {
-  listings = r.listings || [];
+  var first = $('app').classList.contains('hidden');
+  lastResult = r; listings = r.listings || [];
   $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('who').classList.remove('hidden');
-  $('whoname').textContent = r.name ? 'Signed in as ' + r.name : 'Signed in';
-  $('sub').textContent = listings.length + ' propert' + (listings.length === 1 ? 'y' : 'ies') + ' this week';
+  if (first) $('guide').classList.add('hidden');
+  $('guide').innerHTML = guideHtml(true);
+  $('whoname').textContent = r.name ? t('signedAs') + r.name : t('signedIn');
+  var week = (listings[0] || {}).weekOf || '';
+  $('title').textContent = week ? t('weekTitle') + day(week) : t('thisWeek');
+  $('sub').textContent = t('count')(listings.length, day(week, true));
+  var old = week && (Date.now() - new Date(week + 'T00:00:00').getTime()) > 10 * 86400000;
+  $('stale').classList.toggle('hidden', !old);
+  if (old) $('stale').textContent = t('stale')(day(week));
   render();
 }
-function tierOf(l) {
-  var n = l.notes || '';
-  if (/^Strong/i.test(n)) return ['Strong', 'strong'];
-  if (/^Solid/i.test(n)) return ['Solid', ''];
-  if (/^Watch/i.test(n)) return ['Watch', 'watch'];
-  if (/^Hand picked/i.test(n)) return ['Hand picked', 'strong'];
-  return ['', ''];
-}
-function cleanNotes(n) { return String(n || '').replace(/\s*[—-]\s*List\s*#\d+\s*$/, '').replace(/^(Strong|Solid) potential\s*[—-]\s*/i, '').replace(/^Watch\s*[—-]?\s*/i, ''); }
+function cleanNotes(n) { return String(n || '').replace(/\s*[—-]?\s*List\s*#\d+\.?/, ''); }
+function loc(o) { return o ? (o[lang] || o.en || '') : ''; }
 function stat(label, v) { return v ? '<div class="stat">' + esc(label) + '<b>' + esc(money(v)) + '</b></div>' : ''; }
+
+function priceStory(l) {
+  var now = val(l.price), first = Number(l.firstAsk) || val(l.origPrice), out = [];
+  if (first && now && first > now) out.push(esc(t('started') + dollars(first)) + ', <b>' + esc(t('down') + dollars(first - now) + ' (' + Math.round((first - now) / first * 100) + '%)') + '</b>');
+  if (l.drops !== undefined && l.drops !== '') out.push(l.drops > 0 ? '<b>' + esc(t('drops')(l.drops)) + '</b>' + (l.lastDrop ? ', ' + esc(t('last') + day(l.lastDrop, true)) : '') : esc(t('noDrops')));
+  return out.length ? '<div class="history">' + out.join('<br>') + '</div>' : '';
+}
+function numbers(l) {
+  var hoaFee = Number(l.hoaMonthly) || 0, hoaUnknown = l.hoa === 'Y' && !hoaFee;
+  var rent = val(l.rent), taxes = val(l.taxes);
+  var net = rent && taxes && !hoaUnknown ? dollars(rent - taxes / 12 - hoaFee) : '';
+  return stat(t('dom'), l.dom) + stat(t('rent'), rent ? dollars(rent) : '') + stat(t('yield'), l.rtp) +
+    stat(t('value'), val(l.arv) ? dollars(val(l.arv)) : '') + stat(t('psf'), l.psf ? dollars(l.psf) : '') +
+    stat(t('hoa'), hoaFee ? dollars(hoaFee) : l.hoa === 'N' ? t('none') : hoaUnknown ? t('confirm') : '') +
+    stat(t('taxes'), taxes ? dollars(taxes) : '') + stat(t('net'), net) + stat(t('taxValue'), l.taxValue ? dollars(l.taxValue) : '') +
+    stat(t('beds'), String(l.bedBath || '').replace(/\.00/, '')) + stat(t('sqft'), l.sqft ? Math.round(val(l.sqft)).toLocaleString('en-US') : '') +
+    stat(t('built'), l.yearBuilt) + stat(t('lot'), Number(l.lotAcres) >= 0.05 ? String(Math.round(l.lotAcres * 100) / 100) : '') +
+    stat(t('rehab'), l.rehab && !/^Minimal/.test(l.rehab) ? String(l.rehab).replace(/\s*\(desktop est\.\)/, '') : '');
+}
 
 function render() {
   var c = $('cards');
-  if (!listings.length) { c.innerHTML = '<div class="empty">No properties posted yet. Check back soon.</div>'; return; }
+  if (!listings.length) { c.innerHTML = '<div class="empty">' + esc(t('empty')) + '</div>'; return; }
+  var open = {}; Array.prototype.forEach.call(c.querySelectorAll('.card.open'), function (x) { open[x.dataset.i] = true; });
   c.innerHTML = listings.map(function (l, i) {
-    var t = tierOf(l), photo = safeUrl(l.photo), link = safeUrl(l.link);
+    var photo = safeUrl(l.photo), link = safeUrl(l.link);
     var done = interested[l.address] || load('tib_int_' + l.address);
-    var notes = cleanNotes(l.notes);
-    return '<article class="card" id="card' + i + '" data-i="' + i + '">' +
+    var inv = t('inv')[l.invType] || String(l.invType || '').replace(/ — confirm with walkthrough/, '').replace(/ — /, ': ');
+    var plan = loc(l.strategy), detail = plan ? loc(l.detail) : cleanNotes(l.notes);
+    var more = [[t('county'), l.county], [t('subdivision'), l.subdivision], [t('zoning'), l.zoning], [t('listed'), day(l.listed)], [t('status'), t('statuses')[l.status] || l.status], [t('tenant'), l.leased === 'Y' ? t('yes') : ''], [t('mls'), l.listNo]];
+    return '<article class="card' + (open[i] ? ' open' : '') + '" id="card' + i + '" data-i="' + i + '">' +
       (photo ? '<img class="photo" referrerpolicy="no-referrer" loading="lazy" decoding="async" src="' + esc(bigPhoto(photo)) + '" data-fb="' + esc(photo) + '" onerror="this.onerror=null;this.src=this.dataset.fb" alt="' + esc(l.address) + '" data-act="photo">'
              : '<div class="photo" data-act="open"></div>') +
       '<div class="body"><div class="row1"><div><h2 class="addr">' + esc(l.address) + '</h2><div class="city">' + esc(l.city) + ', NC</div></div>' +
-      '<div style="text-align:right"><div class="price">' + esc(money(l.price)) + '</div>' + (l.drop ? '<div class="drop">down ' + esc(money(l.drop)) + '</div>' : '') + '</div></div>' +
-      (t[0] ? '<span class="badge ' + t[1] + '">' + esc(t[0]) + '</span>' : '') +
-      (l.invType ? '<span class="badge">' + esc(l.invType.replace(/ — confirm with walkthrough/, '')) + '</span>' : '') +
-      '<div class="stats">' + stat('Est. ARV', l.arv) + stat('Est. rent/mo', l.rent) + stat('Rent to price', l.rtp) + stat('Rehab est.', l.rehab && !/^Minimal/.test(l.rehab) ? l.rehab : '') + stat('Beds/baths', l.bedBath) + stat('Sq ft', l.sqft) + '</div>' +
-      (notes ? '<div class="notes">' + esc(notes) + '</div>' : '') +
-      '<div class="more">' + [['Original price', l.origPrice], ['Days on market', l.dom], ['Type', l.type], ['Taxes per year', l.taxes], ['Status', l.status]].map(function (p) { return p[1] ? '<div>' + esc(p[0]) + ': ' + esc(money(p[1])) + '</div>' : ''; }).join('') + '</div>' +
-      '<div class="actions"><button data-act="interest"' + (done ? ' disabled' : '') + '>' + (done ? 'Sent, Freddy will reach out' : "I'm interested") + '</button>' +
-      '<button class="ghost" data-act="open">Details</button>' + (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener" data-act="link">Full listing</a>' : '') + '</div>' +
+      '<div style="text-align:right"><div class="label">' + esc(t('asking')) + '</div><div class="price">' + esc(money(l.price)) + '</div></div></div>' +
+      priceStory(l) +
+      (l.tier ? '<span class="badge ' + (l.tier === 'solid' ? '' : esc(l.tier)) + '">' + esc(t('tiers')[l.tier] || l.tier) + '</span>' : '') +
+      (inv ? '<span class="badge">' + esc(inv) + '</span>' : '') +
+      (l.type ? '<span class="badge">' + esc(t('types')[l.type] || l.type) + '</span>' : '') +
+      (plan || detail ? '<div class="strategy">' + (plan ? '<small>' + esc(t('strategy')) + '</small><b>' + esc(plan) + '</b>' : '') + esc(detail) + '</div>' : '') +
+      '<div class="stats">' + numbers(l) + '</div>' +
+      '<div class="more">' + more.map(function (p) { return p[1] ? '<div>' + esc(p[0]) + ': ' + esc(p[1]) + '</div>' : ''; }).join('') + '</div>' +
+      '<div class="actions"><button data-act="interest"' + (done ? ' disabled' : '') + '>' + esc(done ? t('sentInt') : t('interested')) + '</button>' +
+      '<button class="ghost" data-act="open">' + esc(t('details')) + '</button>' + (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener" data-act="link">' + esc(t('full')) + '</a>' : '') + '</div>' +
       '</div></article>';
   }).join('');
   drawMap();
@@ -256,12 +381,12 @@ $('cards').addEventListener('click', function (ev) {
   if (act === 'photo') { $('lightbox').querySelector('img').src = el.src; $('lightbox').classList.remove('hidden'); track('photo', l); }
   if (act === 'link') track('link', l);
   if (act === 'interest') {
-    el.disabled = true; el.textContent = 'Sending...';
+    el.disabled = true; el.textContent = t('sending');
     api({ action: 'interest', session: session, listNo: l.listNo, address: l.address }).then(function (r) {
-      if (r && r.ok) { interested[l.address] = true; store('tib_int_' + l.address, '1'); el.textContent = 'Sent, Freddy will reach out'; }
+      if (r && r.ok) { interested[l.address] = true; store('tib_int_' + l.address, '1'); el.textContent = t('sentInt'); }
       else if (r && r.error === 'session') { store('tib_session', null); showLogin(); }
-      else { el.disabled = false; el.textContent = "I'm interested"; alert('That did not go through. Please try again or text Freddy at 919-426-7984.'); }
-    }).catch(function () { el.disabled = false; el.textContent = "I'm interested"; alert('That did not go through. Please try again or text Freddy at 919-426-7984.'); });
+      else { el.disabled = false; el.textContent = t('interested'); alert(t('intFail')); }
+    }).catch(function () { el.disabled = false; el.textContent = t('interested'); alert(t('intFail')); });
   }
 });
 $('lightbox').onclick = function () { $('lightbox').classList.add('hidden'); };
@@ -278,7 +403,7 @@ function drawMap() {
   listings.forEach(function (l, i) {
     if (!l.lat || !l.lng) return;
     var m = L.marker([l.lat, l.lng]).addTo(map);
-    m.bindPopup('<b>' + esc(l.address) + '</b><br>' + esc(l.city) + '<br>' + esc(money(l.price)) + '<br><a href="#card' + i + '" data-card="' + i + '">See details</a>');
+    m.bindPopup('<b>' + esc(l.address) + '</b><br>' + esc(l.city) + '<br>' + esc(money(l.price)) + '<br><a href="#card' + i + '" data-card="' + i + '">' + esc(t('see')) + '</a>');
     m.on('popupopen', function () { track('map', l); highlight(i); });
     markers[i] = m; pts.push([l.lat, l.lng]);
   });
@@ -297,13 +422,13 @@ $('tabMap').onclick = function () { document.body.className = 'tab-map'; $('tabM
 
 // ---------- start ----------
 (function start() {
-  listings.forEach(function () {});
+  applyLang();
   var s = load('tib_session');
   if (DEMO) { api({ action: 'data' }).then(show); return; }
   if (!s) { showLogin(); return; }
   session = s;
   api({ action: 'data', session: s }).then(function (r) {
-    if (r && r.ok) { listings.forEach(function () {}); show(r); }
+    if (r && r.ok) { show(r); }
     else { store('tib_session', null); showLogin(); }
   }).catch(function () { showLogin(); });
 })();
