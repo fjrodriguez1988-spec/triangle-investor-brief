@@ -215,7 +215,7 @@ en: {
   signedAs: 'Signed in as ', signedIn: 'Signed in', weekTitle: 'Week of ', thisWeek: 'Current properties', count: function (n, d) { return n + (n === 1 ? ' property' : ' properties') + (d ? ' · numbers as of ' + d : ''); },
   stale: function (d) { return 'This list is from the week of ' + d + ' and may be out of date. Prices and availability may have changed, so please check with us before relying on it.'; },
   empty: 'No properties posted yet. Check back soon.', asking: 'Asking now', drops: function (n) { return n === 1 ? '1 price drop' : n + ' price drops'; }, noDrops: 'No price drops', last: 'last ', started: 'First asked ', down: 'down ',
-  strategy: 'Possible strategy', dom: 'Days on market', rent: 'Est. rent / mo', yield: 'Gross yield', value: 'Value estimate (RPR)', psf: 'Price per sq ft', hoa: 'HOA / mo', none: 'None', confirm: 'Yes, ask us', taxes: 'Taxes / yr', net: 'Rent after taxes and HOA / mo', taxValue: 'Tax assessed value', beds: 'Beds / baths', sqft: 'Sq ft', built: 'Year built', lot: 'Lot (acres)', rehab: 'Rehab, rough desktop guess',
+  strategy: 'Possible strategy', dom: 'Days on market', rent: 'Est. rent / mo', yield: 'Gross yield', value: 'Value estimate (RPR)', psf: 'Price per sq ft', hoa: 'HOA / mo', none: 'None', confirm: 'Yes, ask us', taxes: 'Taxes / yr', taxValue: 'Tax assessed value', beds: 'Beds / baths', sqft: 'Sq ft', built: 'Year built', lot: 'Lot (acres)', rehab: 'Rehab, rough desktop guess',
   county: 'County', subdivision: 'Subdivision', zoning: 'Zoning', listed: 'Listed', status: 'Status', mls: 'MLS number', tenant: 'Tenant in place', yes: 'Yes, per MLS',
   interested: "I'm interested", sentInt: 'Sent, we will reach out', sending: 'Sending...', details: 'More details', full: 'Full MLS listing', see: 'See details', intFail: 'That did not go through. Please try again or text Francisco (Freddy) at 919-426-7984.',
   tiers: { strong: 'Strong', solid: 'Solid', watch: 'Watch' }, types: { SF: 'Single family', TH: 'Townhouse', CN: 'Condo' }, statuses: {},
@@ -238,7 +238,7 @@ es: {
   signedAs: 'Sesión de ', signedIn: 'Sesión iniciada', weekTitle: 'Semana del ', thisWeek: 'Propiedades actuales', count: function (n, d) { return n + (n === 1 ? ' propiedad' : ' propiedades') + (d ? ' · cifras al ' + d : ''); },
   stale: function (d) { return 'Esta lista es de la semana del ' + d + ' y puede estar desactualizada. Los precios y la disponibilidad pueden haber cambiado, así que confirme con nosotros antes de basarse en ella.'; },
   empty: 'Todavía no hay propiedades. Vuelva pronto.', asking: 'Precio actual', drops: function (n) { return n === 1 ? '1 rebaja de precio' : n + ' rebajas de precio'; }, noDrops: 'Sin rebajas de precio', last: 'la última el ', started: 'Precio inicial ', down: 'bajó ',
-  strategy: 'Estrategia posible', dom: 'Días en el mercado', rent: 'Renta est. / mes', yield: 'Rendimiento bruto', value: 'Valor estimado (RPR)', psf: 'Precio por pie²', hoa: 'HOA / mes', none: 'No tiene', confirm: 'Sí, pregúntenos', taxes: 'Impuestos / año', net: 'Renta menos impuestos y HOA / mes', taxValue: 'Valor fiscal', beds: 'Cuartos / baños', sqft: 'Pies cuadrados', built: 'Año de construcción', lot: 'Lote (acres)', rehab: 'Remodelación, cálculo aproximado',
+  strategy: 'Estrategia posible', dom: 'Días en el mercado', rent: 'Renta est. / mes', yield: 'Rendimiento bruto', value: 'Valor estimado (RPR)', psf: 'Precio por pie²', hoa: 'HOA / mes', none: 'No tiene', confirm: 'Sí, pregúntenos', taxes: 'Impuestos / año', taxValue: 'Valor fiscal', beds: 'Cuartos / baños', sqft: 'Pies cuadrados', built: 'Año de construcción', lot: 'Lote (acres)', rehab: 'Remodelación, cálculo aproximado',
   county: 'Condado', subdivision: 'Subdivisión', zoning: 'Zonificación', listed: 'Publicada', status: 'Estado', mls: 'Número MLS', tenant: 'Con inquilino', yes: 'Sí, según el MLS',
   interested: 'Me interesa', sentInt: 'Enviado, nos comunicaremos con usted', sending: 'Enviando...', details: 'Más detalles', full: 'Anuncio completo (en inglés)', see: 'Ver detalles', intFail: 'No se envió. Intente otra vez o mande un texto a Francisco (Freddy) al 919-426-7984.',
   tiers: { strong: 'Fuerte', solid: 'Sólida', watch: 'Observar' }, types: { SF: 'Casa unifamiliar', TH: 'Townhouse', CN: 'Condominio' }, statuses: { Active: 'Activa' },
@@ -340,11 +340,10 @@ function priceStory(l) {
 function numbers(l) {
   var hoaFee = Number(l.hoaMonthly) || 0, hoaUnknown = l.hoa === 'Y' && !hoaFee;
   var rent = val(l.rent), taxes = val(l.taxes);
-  var net = rent && taxes && !hoaUnknown ? dollars(rent - taxes / 12 - hoaFee) : '';
   return stat(t('dom'), l.dom) + stat(t('rent'), rent ? dollars(rent) : '') + stat(t('yield'), l.rtp) +
     stat(t('value'), val(l.arv) ? dollars(val(l.arv)) : '') + stat(t('psf'), l.psf ? dollars(l.psf) : '') +
     stat(t('hoa'), hoaFee ? dollars(hoaFee) : l.hoa === 'N' ? t('none') : hoaUnknown ? t('confirm') : '') +
-    stat(t('taxes'), taxes ? dollars(taxes) : '') + stat(t('net'), net) + stat(t('taxValue'), l.taxValue ? dollars(l.taxValue) : '') +
+    stat(t('taxes'), taxes ? dollars(taxes) : '') + stat(t('taxValue'), l.taxValue ? dollars(l.taxValue) : '') +
     stat(t('beds'), String(l.bedBath || '').replace(/\.00/, '')) + stat(t('sqft'), l.sqft ? Math.round(val(l.sqft)).toLocaleString('en-US') : '') +
     stat(t('built'), l.yearBuilt) + stat(t('lot'), Number(l.lotAcres) >= 0.05 ? String(Math.round(l.lotAcres * 100) / 100) : '') +
     stat(t('rehab'), l.rehab && !/^Minimal/.test(l.rehab) ? String(l.rehab).replace(/\s*\(desktop est\.\)/, '') : '');
