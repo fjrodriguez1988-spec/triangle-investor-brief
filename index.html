@@ -217,7 +217,7 @@ en: {
   signedAs: 'Signed in as ', signedIn: 'Signed in', weekTitle: 'Week of ', thisWeek: 'Current properties', count: function (n, d) { return n + (n === 1 ? ' property' : ' properties') + (d ? ' · numbers as of ' + d : ''); },
   stale: function (d) { return 'This list is from the week of ' + d + ' and may be out of date. Prices and availability may have changed, so please check with us before relying on it.'; },
   empty: 'No properties posted yet. Check back soon.', asking: 'Asking now', drops: function (n) { return n === 1 ? '1 price drop' : n + ' price drops'; }, noDrops: 'No price drops', last: 'last ', started: 'First asked ', down: 'down ',
-  strategy: 'Possible strategy', dom: 'Days on market', rent: 'Est. rent / mo', yield: 'Gross yield', value: 'Value estimate (RPR)', psf: 'Price per sq ft', hoa: 'HOA / mo', none: 'None', confirm: 'Yes, ask us', taxes: 'Taxes / yr', taxValue: 'Tax assessed value', beds: 'Beds / baths', sqft: 'Sq ft', built: 'Year built', lot: 'Lot (acres)', rehab: 'Rehab, rough desktop guess',
+  strategy: 'Possible strategy', dom: 'Days on market', rent: 'Est. rent / mo', yield: 'Gross yield', value: 'Estimated ARV', psf: 'Price per sq ft', hoa: 'HOA / mo', none: 'None', confirm: 'Yes, ask us', taxes: 'Taxes / yr', taxValue: 'Tax assessed value', beds: 'Beds / baths', sqft: 'Sq ft', built: 'Year built', lot: 'Lot (acres)', rehab: 'Rehab, rough desktop guess',
   county: 'County', subdivision: 'Subdivision', zoning: 'Zoning', listed: 'Listed', status: 'Status', mls: 'MLS number', tenant: 'Tenant in place', yes: 'Yes, per MLS',
   onMap: 'See on map', interested: "I'm interested", sentInt: 'Sent, we will reach out', sending: 'Sending...', details: 'More details', full: 'Full MLS listing', see: 'See details', intFail: 'That did not go through. Please try again or text Francisco (Freddy) at 919-426-7984.',
   tiers: { strong: 'Strong', solid: 'Solid', watch: 'Watch' }, types: { SF: 'Single family', TH: 'Townhouse', CN: 'Condo' }, statuses: {},
@@ -225,7 +225,7 @@ en: {
   guide: [
     ['Signing in', 1, ['Pick English or Español at the top of the page.', 'Enter the email we have on file for you and tap Email me a code.', 'Check your inbox (and spam) for the 6 digit code, type it in, and tap Enter. The code works for 10 minutes.', 'Not on our investor list? Contact Francisco (Freddy) or Maria directly and we will add you.', 'You stay signed in on that device for 30 days.']],
     ['Every week', 0, ['We post a new list each week and email you when it is up.', 'The date at the top tells you which week you are looking at.']],
-    ['What you see for each property', 0, ['Today\'s asking price, where it started, and how many times it has dropped in the last 12 months.', 'A possible strategy to start the conversation. It is not advice or a guarantee.', 'Investor numbers: days on market, estimated rent, gross yield (a year of rent divided by price), value estimate, HOA, taxes and more.', 'A map pin for every property.']],
+    ['What you see for each property', 0, ['Today\'s asking price, where it started, and how many times it has dropped in the last 12 months.', 'A possible strategy to start the conversation. It is not advice or a guarantee.', 'Investor numbers: days on market, estimated rent, gross yield (a year of rent divided by price), estimated after repair value (ARV, from renovated sales nearby, shown as a range), HOA, taxes and more.', 'A map pin for every property.']],
     ['What the buttons do', 0, ['I\'m interested: lets Francisco (Freddy) and Maria know which property caught your eye, and they will reach out to you. It is not an offer and commits you to nothing.', 'See on map: jumps to the map, zoomed in on that property. Tap List to go back.', 'More details: county, zoning, listing date and MLS number.', 'Full MLS listing: opens the MLS page with all the photos and information.', 'Tap a photo to see it larger.']]
   ]
 },
@@ -240,7 +240,7 @@ es: {
   signedAs: 'Sesión de ', signedIn: 'Sesión iniciada', weekTitle: 'Semana del ', thisWeek: 'Propiedades actuales', count: function (n, d) { return n + (n === 1 ? ' propiedad' : ' propiedades') + (d ? ' · cifras al ' + d : ''); },
   stale: function (d) { return 'Esta lista es de la semana del ' + d + ' y puede estar desactualizada. Los precios y la disponibilidad pueden haber cambiado, así que confirme con nosotros antes de basarse en ella.'; },
   empty: 'Todavía no hay propiedades. Vuelva pronto.', asking: 'Precio actual', drops: function (n) { return n === 1 ? '1 rebaja de precio' : n + ' rebajas de precio'; }, noDrops: 'Sin rebajas de precio', last: 'la última el ', started: 'Precio inicial ', down: 'bajó ',
-  strategy: 'Estrategia posible', dom: 'Días en el mercado', rent: 'Renta est. / mes', yield: 'Rendimiento bruto', value: 'Valor estimado (RPR)', psf: 'Precio por pie²', hoa: 'HOA / mes', none: 'No tiene', confirm: 'Sí, pregúntenos', taxes: 'Impuestos / año', taxValue: 'Valor fiscal', beds: 'Cuartos / baños', sqft: 'Pies cuadrados', built: 'Año de construcción', lot: 'Lote (acres)', rehab: 'Remodelación, cálculo aproximado',
+  strategy: 'Estrategia posible', dom: 'Días en el mercado', rent: 'Renta est. / mes', yield: 'Rendimiento bruto', value: 'ARV estimado', psf: 'Precio por pie²', hoa: 'HOA / mes', none: 'No tiene', confirm: 'Sí, pregúntenos', taxes: 'Impuestos / año', taxValue: 'Valor fiscal', beds: 'Cuartos / baños', sqft: 'Pies cuadrados', built: 'Año de construcción', lot: 'Lote (acres)', rehab: 'Remodelación, cálculo aproximado',
   county: 'Condado', subdivision: 'Subdivisión', zoning: 'Zonificación', listed: 'Publicada', status: 'Estado', mls: 'Número MLS', tenant: 'Con inquilino', yes: 'Sí, según el MLS',
   onMap: 'Ver en el mapa', interested: 'Me interesa', sentInt: 'Enviado, nos comunicaremos con usted', sending: 'Enviando...', details: 'Más detalles', full: 'Anuncio completo (en inglés)', see: 'Ver detalles', intFail: 'No se envió. Intente otra vez o mande un texto a Francisco (Freddy) al 919-426-7984.',
   tiers: { strong: 'Fuerte', solid: 'Sólida', watch: 'Observar' }, types: { SF: 'Casa unifamiliar', TH: 'Townhouse', CN: 'Condominio' }, statuses: { Active: 'Activa' },
@@ -248,7 +248,7 @@ es: {
   guide: [
     ['Para entrar', 1, ['Elija English o Español arriba.', 'Escriba el correo que tenemos registrado y toque Enviarme un código.', 'Revise su correo (y la carpeta de spam), escriba el código de 6 dígitos y toque Entrar. El código funciona por 10 minutos.', '¿No está en nuestra lista de inversionistas? Contacte directamente a Francisco (Freddy) o a Maria y le agregaremos.', 'Su sesión queda abierta en ese aparato por 30 días.']],
     ['Cada semana', 0, ['Publicamos una lista nueva cada semana y le enviamos un correo cuando esté lista.', 'La fecha de arriba le dice qué semana está viendo.']],
-    ['Lo que verá en cada propiedad', 0, ['El precio actual, el precio inicial y cuántas veces ha bajado en los últimos 12 meses.', 'Una estrategia posible para empezar la conversación. No es asesoría ni garantía.', 'Cifras para inversionistas: días en el mercado, renta estimada, rendimiento bruto (un año de renta dividido entre el precio), valor estimado, HOA, impuestos y más.', 'Un punto en el mapa para cada propiedad.']],
+    ['Lo que verá en cada propiedad', 0, ['El precio actual, el precio inicial y cuántas veces ha bajado en los últimos 12 meses.', 'Una estrategia posible para empezar la conversación. No es asesoría ni garantía.', 'Cifras para inversionistas: días en el mercado, renta estimada, rendimiento bruto (un año de renta dividido entre el precio), valor estimado después de reparaciones (ARV, de ventas renovadas cercanas, en un rango), HOA, impuestos y más.', 'Un punto en el mapa para cada propiedad.']],
     ['Para qué sirven los botones', 0, ['Me interesa: avisa a Francisco (Freddy) y Maria cuál propiedad le llamó la atención, y ellos se comunicarán con usted. No es una oferta y no le compromete a nada.', 'Ver en el mapa: lleva al mapa, acercado a esa propiedad. Toque Lista para regresar.', 'Más detalles: condado, zonificación, fecha de publicación y número MLS.', 'Anuncio completo: abre la página del MLS con todas las fotos y la información, en inglés.', 'Toque una foto para verla más grande.']]
   ]
 }
@@ -264,6 +264,13 @@ function day(iso, short) {
   return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', short ? { month: 'short', day: 'numeric' } : { month: 'long', day: 'numeric', year: 'numeric' });
 }
 function dollars(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+function arvText(s) {
+  s = String(s || '').trim(); if (!s) return '';
+  if (/^\$?[\d,.]+$/.test(s)) return dollars(val(s));
+  if (lang !== 'es') return s;
+  return s.replace(' to ', ' a ').replace('comps)', 'comparables)').replace('Turnkey, no ARV needed', 'Listo para habitar, no necesita ARV')
+    .replace('New construction, no ARV needed', 'Construcción nueva, no necesita ARV').replace('Not enough renovated comps', 'Faltan ventas comparables renovadas').replace('Needs photo review', 'Falta revisar fotos');
+}
 function val(s) { return Number(String(s || '').replace(/[^0-9.]/g, '')) || 0; }
 function guideHtml(inApp) {
   return '<h2>' + esc(t('guideTitle')) + '</h2>' + t('guide').filter(function (g) { return !(inApp && g[1]); }).map(function (g) {
@@ -355,7 +362,7 @@ function numbers(l) {
   var hoaFee = Number(l.hoaMonthly) || 0, hoaUnknown = l.hoa === 'Y' && !hoaFee;
   var rent = val(l.rent), taxes = val(l.taxes);
   return stat(t('dom'), l.dom) + stat(t('rent'), rent ? dollars(rent) : '') + stat(t('yield'), l.rtp) +
-    stat(t('value'), val(l.arv) ? dollars(val(l.arv)) : '') + stat(t('psf'), l.psf ? dollars(l.psf) : '') +
+    stat(t('value'), arvText(l.arv)) + stat(t('psf'), l.psf ? dollars(l.psf) : '') +
     stat(t('hoa'), hoaFee ? dollars(hoaFee) : l.hoa === 'N' ? t('none') : hoaUnknown ? t('confirm') : '') +
     stat(t('taxes'), taxes ? dollars(taxes) : '') + stat(t('taxValue'), l.taxValue ? dollars(l.taxValue) : '') +
     stat(t('beds'), String(l.bedBath || '').replace(/\.00/, '')) + stat(t('sqft'), l.sqft ? Math.round(val(l.sqft)).toLocaleString('en-US') : '') +
