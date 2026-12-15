@@ -268,7 +268,7 @@ function arvText(s) {
   s = String(s || '').trim(); if (!s) return '';
   if (/^\$?[\d,.]+$/.test(s)) return dollars(val(s));
   if (lang !== 'es') return s;
-  return s.replace('Turnkey value', 'Valor listo para habitar').replace(' to ', ' a ').replace('comps)', 'comparables)').replace('Turnkey, no ARV needed', 'Listo para habitar, no necesita ARV')
+  return s.replace('Turnkey value', 'Valor listo para habitar').replace(' to ', ' a ').replace('comps, size adjusted)', 'comparables, ajustado por tamaño)').replace('comps)', 'comparables)').replace('Turnkey, no ARV needed', 'Listo para habitar, no necesita ARV')
     .replace('New construction, no ARV needed', 'Construcción nueva, no necesita ARV').replace('Not enough renovated comps', 'Faltan ventas comparables renovadas').replace('Needs photo review', 'Falta revisar fotos');
 }
 function val(s) { return Number(String(s || '').replace(/[^0-9.]/g, '')) || 0; }
